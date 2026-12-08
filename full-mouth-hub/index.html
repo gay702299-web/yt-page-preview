@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>台北全口重建專區｜先評估保留真牙，再談全口植牙｜內部排版預覽（悅庭牙醫）</title>
+  <style>
+    :root {
+      --yt-cyan: #5FD0DF;
+      --yt-cyan-dark: #3bb6c7;
+      --yt-deep: #0D5C66;
+      --yt-bg-soft: #E8F7F9;
+      --yt-border-soft: #BDE8EE;
+      --yt-text: #333333;
+      --yt-text-sub: #555555;
+      --yt-text-muted: #777777;
+      --yt-container: 1170px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #f3f5f6;
+      color: var(--yt-text);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    a {
+      color: #0b7a88;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color 0.18s ease, opacity 0.18s ease;
+    }
+
+    a:hover {
+      color: #07535d;
+    }
+
+    /* 內部預覽控制列 */
+    .preview-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 9999;
+      background: #0d2b30;
+      color: #ffffff;
+      padding: 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+      font-size: 13px;
+    }
+
+    .preview-toolbar-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .preview-badge {
+      background: #5FD0DF;
+      color: #083338;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      letter-spacing: 0.3px;
+    }
+
+    .preview-note {
+      color: #cde8ec;
+    }
+
+    .preview-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .preview-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .preview-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .preview-btn.active {
+      background: #5FD0DF;
+      color: #083338;
+      border-color: #5FD0DF;
+      font-weight: 700;
+    }
+
+    .preview-btn-hide {
+      background: transparent;
+      border-color: rgba(255, 255, 255, 0.2);
+      color: #a9c7cc;
+    }
+
+    /* 預覽畫布 */
+    .preview-canvas {
+      background: #ffffff;
+      margin: 0 auto;
+      transition: max-width 0.25s ease, margin 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .preview-canvas.is-mobile {
+      max-width: 390px;
+      margin: 20px auto 40px;
+      border: 10px solid #1e2426;
+      border-radius: 28px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.22);
+      overflow-x: hidden;
+    }
+
+    /* 模擬官網極簡 Header */
+    .site-header {
+      border-bottom: 1px solid #eeeeee;
+      background: #ffffff;
+      padding: 16px 20px;
+    }
+
+    .site-header-inner {
+      max-width: var(--yt-container);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .site-logo img {
+      height: 44px;
+      width: auto;
+    }
+
+    .site-breadcrumb {
+      font-size: 13px;
+      color: var(--yt-text-muted);
+    }
+
+    .site-breadcrumb a {
+      color: var(--yt-text-sub);
+      text-decoration: none;
+    }
+
+    .site-breadcrumb a:hover {
+      color: var(--yt-deep);
+    }
+
+    /* WPBakery Row 基礎架構 */
+    .vc_row {
+      width: 100%;
+      padding: 0 20px;
+      background: #ffffff;
+    }
+
+    .vc_inner {
+      max-width: var(--yt-container);
+      margin: 0 auto;
+    }
+
+    .vc_empty_space {
+      height: 32px;
+    }
+
+    /* Hero 列（1/6 + 2/3 + 1/6） */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 4fr 1fr;
+      gap: 24px;
+      padding: 44px 0 36px;
+    }
+
+    .hero-center img {
+      margin: 0 auto;
+      border-radius: 6px;
+    }
+
+    .ultimate-heading {
+      text-align: center;
+    }
+
+    .ultimate-heading-title {
+      font-weight: 700;
+      color: #222222;
+      line-height: 1.4;
+      margin: 0;
+    }
+
+    .hero-heading {
+      margin-top: 60px;
+      margin-bottom: 20px;
+      font-size: 30px;
+    }
+
+    .section-heading {
+      font-size: 26px;
+      margin-top: 10px;
+      margin-bottom: 20px;
+    }
+
+    .ultimate-heading-sub {
+      font-size: 18px;
+      color: #444444;
+      max-width: 920px;
+      margin: 0 auto;
+      text-align: left;
+      line-height: 1.8;
+    }
+
+    .ultimate-heading-sub p {
+      margin: 0 0 12px;
+    }
+
+    /* vc_message turquoise */
+    .vc_message {
+      background-color: var(--yt-bg-soft);
+      border: 1px solid var(--yt-border-soft);
+      border-left: 5px solid var(--yt-cyan);
+      border-radius: 6px;
+      padding: 20px 24px 20px 58px;
+      position: relative;
+      color: #264145;
+      margin-bottom: 18px;
+    }
+
+    .vc_message-icon {
+      position: absolute;
+      left: 18px;
+      top: 22px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--yt-cyan);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .vc_message ul {
+      margin: 10px 0 0;
+      padding-left: 20px;
+    }
+
+    .vc_message li {
+      margin-bottom: 6px;
+    }
+
+    .vc_message h2 {
+      font-size: 20px;
+      margin: 0 0 8px;
+      color: #0d4b53;
+    }
+
+    .vc_message p {
+      margin: 0;
+    }
+
+    .meta-dates {
+      text-align: right;
+      font-size: 14.5px;
+      color: var(--yt-text-sub);
+      line-height: 1.75;
+    }
+
+    /* 文字標題 */
+    .wpb_text_column h2 {
+      font-size: 24px;
+      font-weight: 700;
+      color: #1f2b2d;
+      margin: 10px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #e6f4f6;
+    }
+
+    .wpb_text_column h3 {
+      font-size: 19px;
+      font-weight: 700;
+      color: #0D5C66;
+      margin: 22px 0 8px;
+    }
+
+    .wpb_text_column p {
+      margin: 0 0 14px;
+    }
+
+    .wpb_text_column ul,
+    .wpb_text_column ol {
+      margin: 8px 0 16px;
+      padding-left: 22px;
+    }
+
+    .wpb_text_column li {
+      margin-bottom: 8px;
+    }
+
+    /* 表格 */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin-bottom: 10px;
+    }
+
+    table.yttsd-table {
+      width: 100%;
+      min-width: 720px;
+      border-collapse: collapse;
+      margin: 10px 0 14px;
+      font-size: 15px;
+      background: #ffffff;
+      border: 1px solid #d5e6e9;
+    }
+
+    table.yttsd-table caption {
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--yt-deep);
+      margin-bottom: 10px;
+      text-align: left;
+    }
+
+    table.yttsd-table thead th {
+      background-color: #0D5C66;
+      color: #ffffff;
+      font-weight: 700;
+      text-align: left;
+      padding: 13px 14px;
+      border: 1px solid #0b4e57;
+      white-space: nowrap;
+    }
+
+    table.yttsd-table tbody td {
+      padding: 12px 14px;
+      border: 1px solid #ddebed;
+      vertical-align: top;
+      line-height: 1.65;
+    }
+
+    table.yttsd-table tbody tr:nth-child(even) {
+      background-color: #f7fcfd;
+    }
+
+    .table-footnote {
+      font-size: 14px;
+      color: var(--yt-text-sub);
+      margin-top: 10px;
+      line-height: 1.75;
+    }
+
+    /* trx_team 四欄醫師團隊 */
+    .trx-team-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      padding: 20px 0;
+    }
+
+    .trx-team-item {
+      text-align: center;
+      background: #fafcfd;
+      border: 1px solid #e6f2f4;
+      border-radius: 10px;
+      padding: 22px 16px;
+    }
+
+    .trx-team-avatar {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin: 0 auto 14px;
+      border: 3px solid #d9f3f6;
+      background: #ffffff;
+    }
+
+    .trx-team-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .trx-team-name {
+      font-weight: 700;
+      font-size: 15.5px;
+      color: #0D5C66;
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+
+    .trx-team-pos {
+      font-size: 14px;
+      color: var(--yt-text-sub);
+      text-align: left;
+      line-height: 1.68;
+    }
+
+    /* 1/2 + 1/2 兩欄 */
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .two-col-grid .vc_single_image img {
+      border-radius: 8px;
+      box-shadow: 0 4px 16px rgba(13, 92, 102, 0.08);
+      margin: 0 auto;
+    }
+
+    /* 4 步驟 1/4 × 4 */
+    .four-col-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-top: 10px;
+    }
+
+    .step-card {
+      background: #f5fbfc;
+      border: 1px solid #d6eff2;
+      border-top: 4px solid var(--yt-cyan);
+      border-radius: 8px;
+      padding: 20px 18px;
+      text-align: left;
+    }
+
+    .step-card h3 {
+      margin: 0 0 10px;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: #0D5C66;
+      line-height: 1.45;
+    }
+
+    .step-card-body {
+      font-size: 14.8px;
+      color: var(--yt-text);
+      line-height: 1.72;
+    }
+
+    /* trx_button */
+    .trx-btn-wrap {
+      text-align: center;
+      margin: 26px 0 12px;
+    }
+
+    .trx-btn {
+      display: inline-block;
+      background-color: #5FD0DF;
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 17px;
+      padding: 16px 34px;
+      border-radius: 999px;
+      text-decoration: none;
+      box-shadow: 0 6px 18px rgba(95, 208, 223, 0.35);
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .trx-btn:hover {
+      background-color: #46bece;
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    /* bsf-info-box 四欄醫療審閱卡 */
+    .bsf-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .bsf-card {
+      background: #ffffff;
+      border: 1px solid #e1ecef;
+      border-radius: 10px;
+      padding: 22px 16px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.03);
+    }
+
+    .bsf-img {
+      width: 150px;
+      height: 150px;
+      margin: 0 auto 14px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid #e3f4f6;
+    }
+
+    .bsf-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .bsf-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #0D5C66;
+      text-align: center;
+      margin: 0 0 12px;
+      line-height: 1.45;
+    }
+
+    .bsf-content {
+      font-size: 14px;
+      color: var(--yt-text);
+      line-height: 1.68;
+      flex: 1;
+    }
+
+    .bsf-content p {
+      margin: 0 0 10px;
+      text-align: center;
+      color: #222222;
+    }
+
+    .bsf-content ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .bsf-content li {
+      margin-bottom: 8px;
+    }
+
+    .bsf-more {
+      margin-top: 14px;
+      text-align: center;
+      padding-top: 12px;
+      border-top: 1px dashed #dfeaec;
+    }
+
+    .bsf-more a {
+      font-weight: 700;
+      font-size: 14px;
+      color: #0D5C66;
+      text-decoration: none;
+    }
+
+    .bsf-more a:hover {
+      text-decoration: underline;
+    }
+
+    /* Footer */
+    .preview-footer {
+      background: #f5f9fa;
+      border-top: 1px solid #e2eef0;
+      text-align: center;
+      padding: 24px 20px;
+      font-size: 13px;
+      color: var(--yt-text-muted);
+      margin-top: 24px;
+    }
+
+    /* 手機視口模擬（透過 .is-mobile class 強制切換斷點，方便桌機一鍵預覽手機實排） */
+    .preview-canvas.is-mobile .hero-grid {
+      grid-template-columns: 1fr;
+      padding: 24px 0 20px;
+    }
+
+    .preview-canvas.is-mobile .hero-spacer {
+      display: none;
+    }
+
+    .preview-canvas.is-mobile .hero-heading {
+      margin-top: 28px;
+      font-size: 22px;
+    }
+
+    .preview-canvas.is-mobile .section-heading {
+      font-size: 21px;
+    }
+
+    .preview-canvas.is-mobile .ultimate-heading-sub {
+      font-size: 16px;
+    }
+
+    .preview-canvas.is-mobile .trx-team-grid,
+    .preview-canvas.is-mobile .two-col-grid,
+    .preview-canvas.is-mobile .four-col-steps,
+    .preview-canvas.is-mobile .bsf-grid {
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .preview-canvas.is-mobile .trx-btn {
+      font-size: 15px;
+      padding: 14px 20px;
+    }
+
+    @media (max-width: 960px) {
+      .trx-team-grid,
+      .four-col-steps,
+      .bsf-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 767px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        padding: 24px 0 20px;
+      }
+
+      .hero-spacer {
+        display: none;
+      }
+
+      .hero-heading {
+        margin-top: 28px;
+        font-size: 22px;
+      }
+
+      .section-heading {
+        font-size: 21px;
+      }
+
+      .ultimate-heading-sub {
+        font-size: 16px;
+      }
+
+      .trx-team-grid,
+      .two-col-grid,
+      .four-col-steps,
+      .bsf-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .vc_message {
+        padding: 16px 16px 16px 48px;
+      }
+
+      .vc_message-icon {
+        left: 12px;
+        top: 18px;
+      }
+
+      .trx-btn {
+        font-size: 15px;
+        padding: 14px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="preview-toolbar" id="previewToolbar">
+    <div class="preview-toolbar-left">
+      <span class="preview-badge">WPBakery 1:1 實排預覽</span>
+      <span class="preview-note">已設定 <code>noindex, nofollow</code> 防搜尋收錄・僅供悅庭團隊審校使用</span>
+    </div>
+    <div class="preview-controls">
+      <button type="button" class="preview-btn active" id="btnDesktop" onclick="setViewport('desktop')">桌機版（全寬）</button>
+      <button type="button" class="preview-btn" id="btnMobile" onclick="setViewport('mobile')">手機版（390px 模擬）</button>
+      <button type="button" class="preview-btn preview-btn-hide" onclick="document.getElementById('previewToolbar').style.display='none'">隱藏此列</button>
+    </div>
+  </div>
+
+  <div class="preview-canvas" id="previewCanvas">
+
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="site-logo" href="https://yttsd.com/" target="_blank" rel="noopener noreferrer">
+          <img src="https://yttsd.com/wp-content/uploads/2021/04/YTTSD-logo.png" alt="悅庭牙醫診所 Logo">
+        </a>
+        <nav class="site-breadcrumb" aria-label="頁首路徑">
+          <a href="https://yttsd.com/" target="_blank" rel="noopener noreferrer">首頁</a> &rsaquo;
+          <span>診療項目</span> &rsaquo;
+          <strong>台北全口重建專區（預覽）</strong>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Row 1: Hero -->
+    <section class="vc_row">
+      <div class="vc_inner">
+        <div class="hero-grid">
+          <div class="hero-spacer"></div>
+          <div class="hero-center">
+            <div class="vc_single_image">
+              <img src="https://yttsd.com/wp-content/uploads/2021/07/all-on-4-%E5%85%A8%E5%8F%A3%E9%87%8D%E5%BB%BA-%E5%85%A8%E5%8F%A3%E9%80%9F%E5%AE%9A%E6%A4%8D%E7%89%99-%E5%8F%B0%E5%8C%97%E7%89%99%E9%86%AB%E6%8E%A8%E8%96%A6-%E6%82%85%E5%BA%AD%E7%89%99%E9%86%AB.jpg" alt="All-on-4 全口重建（圖片 ID 21096）">
+            </div>
+            <div class="ultimate-heading">
+              <div class="ultimate-heading-title hero-heading">台北全口重建專區｜先評估保留真牙，再談全口植牙</div>
+            </div>
+          </div>
+          <div class="hero-spacer"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Row 2: 醫療審閱與日期 -->
+    <section class="vc_row">
+      <div class="vc_inner">
+        <div class="vc_message">
+          <span class="vc_message-icon" aria-hidden="true">✓</span>
+          <b>醫療審閱｜</b>
+          <ul>
+            <li>主責醫療審閱（贋復補綴與全口計畫）｜植牙重建暨國際醫療部主任 <a href="https://yttsd.com/team/%E7%8E%8B%E5%B7%8D%E7%A9%86%E9%86%AB%E5%B8%AB-%E5%8F%B0%E5%8C%97%E7%89%99%E9%86%AB%E6%8E%A8%E8%96%A6-%E6%82%85%E5%BA%AD%E7%89%99%E9%86%AB%E8%A8%BA%E6%89%80/" target="_blank" rel="noopener noreferrer">王巍穆醫師</a></li>
+            <li>跨科醫療審閱（口腔顎面外科）｜副院長暨口腔顎面外科專科醫師 <a href="https://yttsd.com/team/%E9%BB%83%E5%82%B3%E8%B2%B4%E9%86%AB%E5%B8%AB-%E5%89%AF%E9%99%A2%E9%95%B7-%E5%8F%B0%E5%8C%97%E7%89%99%E9%86%AB%E6%8E%A8%E8%96%A6-%E6%82%85%E5%BA%AD%E7%89%99%E9%86%AB%E8%A8%BA%E6%89%80/" target="_blank" rel="noopener noreferrer">黃傳貴副院長</a>、植牙重建部主治醫師暨口腔顎面外科專科醫師 <a href="https://yttsd.com/team/%E8%91%89%E5%BA%AD%E7%AD%A0%E9%86%AB%E5%B8%AB-%E5%8F%B0%E5%8C%97%E7%89%99%E9%86%AB%E6%8E%A8%E8%96%A6-%E6%82%85%E5%BA%AD%E7%89%99%E9%86%AB%E8%A8%BA%E6%89%80/" target="_blank" rel="noopener noreferrer">葉庭筠醫師</a></li>
+            <li>跨科醫療審閱（微創咬合重建）｜整合醫療中心主任暨衛福部定贋復補綴專科醫師 <a href="https://yttsd.com/team/%E6%9D%8E%E6%89%BF%E7%BF%B0%E9%86%AB%E5%B8%AB-%E5%8F%B0%E5%8C%97%E7%89%99%E9%86%AB%E6%8E%A8%E8%96%A6-%E6%82%85%E5%BA%AD%E7%89%99%E9%86%AB%E8%A8%BA%E6%89%80/" target="_blank" rel="noopener noreferrer">李承翰醫師</a></li>
+          </ul>
+        </div>
+        <div class="meta-dates">
+          <div>編輯整理／悅庭牙醫內容團隊</div>
+          <div>頁面發布日期｜2026 年 12 月 8 日<br>最後更新日期｜2026 年 12 月 8 日<br>最後醫療審閱日期｜2026 年 12 月 8 日</div>
+        </div>
+        <div class="vc_empty_space"></div>
+      </div>
+    </section>
+
+    <!-- Row 3: 本頁重點摘要 -->
+    <section class="vc_row">
+      <div class="vc_inner wpb_text_column">
+        <h2><b>本頁重點摘要</b></h2>
+        <p>全口重建是針對大範圍缺牙、重度牙周破壞、全口重度磨耗或活動假牙反覆不穩的整合治療，目標是恢復咀嚼功能、咬合高度與日常清潔條件。在悅庭牙醫，全口重建不等於直接把牙齒全部拔除做 All-on-4，我們會先由口腔顎面外科與贋復補綴專科醫師共同檢查哪些自然牙有機會保留，再結合數位動態導引、下顎運動分析與院內牙體技術師協作，評估採保留真牙修復、混合式重建或全顎固定假牙方案，實際治療順序與費用須依現場 3D 影像與醫師檢查而定。</p>
+        <div class="vc_empty_space"></div>
+      </div>
+    </section>
+
+    <!-- Row 4: 什麼情況需要評估全口重建 -->
+    <section class="vc_row">
+      <div class="vc_inner">
+        <div class="ultimate-heading">
+          <h2 class="ultimate-heading-title section-heading">什麼情況需要評估全口重建？4 種常見處境與紅旗警訊</h2>
+          <div class="ultimate-heading-sub">
+            <p>當口內問題同時牽涉多顆牙齒缺損、牙周地基動搖或咬合高度崩塌，單靠局部補牙或零星做單顆假牙往往難以長期穩定。臨床上會建議先進行全面性的<a href="https://yttsd.com/%E6%A4%8D%E7%89%99%E9%87%8D%E5%BB%BA%E9%83%A8/" target="_blank" rel="noopener noreferrer">口腔與全身健康評估</a>，再依病灶分布規劃整體順序。</p>
+          </div>
+        </div>
+        <div class="vc_empty_space"></div>
+      </div>
+    </section>
+
+    <!-- Row 5: 4 種常見處境清單 -->
+    <section class="vc_row">
+      <div class="vc_inner wpb_text_column">
+        <p>患者走進診間時，常見以下四種具體處境：</p>
+        <ul>
+          <li><strong>嚴重牙周病合併多顆牙齒搖晃</strong>：擔心一次被全口拔除，希望先確認還有多少自然牙可以治療保留。</li>
+          <li><strong>全口嚴重磨耗或酸蝕導致咬合崩塌</strong>：吃東西容易痠軟無力或臉型下三分之一縮短，想了解是否能以微創方式重建咬合高度，而不一定要拔牙或大範圍修磨好牙。</li>
+          <li><strong>長期配戴全口或局部活動假牙不適</strong>：假牙說話時容易鬆脫、咀嚼磨破牙肉，希望比較改為植體支撐固定式或覆蓋式假牙的條件。</li>
+          <li><strong>他院評估骨量不足無法植牙，或舊假牙咬起來不舒服</strong>：帶著既有 X 光片與治療計畫前來，希望由不同專科從頭核對骨頭條件與咬合問題，取得第二意見。</li>
+        </ul>
+        <p>就醫時機可依症狀急迫度分層安排：若出現<strong>臉部明顯腫脹、發燒、口腔持續流膿、吞嚥困難或張口受限</strong>等紅旗警訊，應盡快就醫處理急性感染，若無急性發炎腫痛，建議攜帶既有 X 光片或治療計畫安排專科門診評估，完成重建後則須維持<strong>每 3 至 6 個月定期回診</strong>檢查咬合與清潔狀況。</p>
+        <div class="vc_empty_space"></div>
+      </div>
+    </section>
+
+    <!-- Row 6: 全口重建有哪些方式 -->
+    <section class="vc_row">
+      <div class="vc_inner">
+        <div class="ultimate-heading">
+          <h2 class="ultimate-heading-title section-heading">全口重建有哪些方式？保留真牙與無牙重建費用一次看</h2>
+          <div class="ultimate-heading-sub">
+            <p>全口重建並非只有一種固定做法，醫師會先以「剩餘真牙能否治療保留」作為分水嶺，分成「有牙重建」與「無牙重建」兩大方向。若仍有多顆牙根地基穩固，通常優先評估保留自然牙並局部修復，唯有剩餘牙齒無法承受長期咬合或地基嚴重破壞時，才會進入全顎植牙或活動假牙置換。</p>
+            <p>若你想看更完整的保險理賠整理與各項費用計算情境，可接續閱讀<a href="https://yttsd.com/%E5%85%A8%E5%8F%A3%E9%87%8D%E5%BB%BA-%E7%A8%AE%E9%A1%9E-%E8%B2%BB%E7%94%A8-%E5%B8%B8%E8%A6%8B%E5%95%8F%E9%A1%8C/" target="_blank" rel="noopener noreferrer">全口重建種類與費用完整指南</a>，若已確定考慮多支植體方案，亦可對照 <a href="https://yttsd.com/all-on-4-5-6-%E5%85%A8%E5%8F%A3%E9%87%8D%E5%BB%BA-%E4%BA%BA%E5%B7%A5%E6%A4%8D%E7%89%99-%E5%88%86%E6%9E%90/" target="_blank" rel="noopener noreferrer">All-on-4、All-on-5 與 All-on-6 支數比較分析</a>。</p>
+          </div>
+        </div>
+        <div class="vc_empty_space"></div>
+      </div>
+    </section>
+
+    <!-- Row 7: 表 1 -->
+    <section class="vc_row">
+      <div class="vc_inner wpb_text_column">
+        <div class="table-wrap">
+          <table class="yttsd-table">
+            <caption>全口重建五大方式、咬合表現與單顎費用區間比較表</caption>
+            <thead>
+              <tr>
+                <th scope="col">重建方式</th>
+                <th scope="col">適合對象</th>
+                <th scope="col">咬合力與觸感表現</th>
+                <th scope="col">手術侵入性</th>
+                <th scope="col">費用區間（單顎參考）</th>
+                <th scope="col">主要優點與限制條件</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>保留自然牙修復／<a href="https://yttsd.com/%E5%92%AC%E5%90%88%E9%87%8D%E5%BB%BA-%E9%81%94%E6%96%87%E8%A5%BF%E5%B0%8E%E5%BC%95%E5%BC%8F%E5%BE%AE%E5%89%B5%E5%92%AC%E5%90%88%E9%87%8D%E5%BB%BA/" target="_blank" rel="noopener noreferrer">達文西導引式微創咬合重建</a></td>
+                <td>仍有多數真牙可保留、牙根地基尚穩或磨耗嚴重者</td>
+                <td>接近原有自然牙咬合表現與觸感</td>
+                <td>低（以牙周控制、根管與微創貼片或全瓷冠為主）</td>
+                <td>依顆數與項目計（約數萬至數十萬元）</td>
+                <td>保留天然牙周韌帶，但須先完成牙周或根管治療並長期維護</td>
+              </tr>
+              <tr>
+                <td><a href="https://yttsd.com/%E6%B4%BB%E5%8B%95%E5%81%87%E7%89%99-%E6%B4%BB%E5%8B%95%E5%81%87%E7%89%99%E7%A8%AE%E9%A1%9E-%E5%85%A8%E5%8F%A3%E6%B4%BB%E5%8B%95%E5%81%87%E7%89%99/" target="_blank" rel="noopener noreferrer">全口傳統活動假牙</a></td>
+                <td>全口無牙、身體不宜手術或預算有限者</td>
+                <td>較弱（約自然牙 20% 至 30%）</td>
+                <td>不需手術</td>
+                <td>約 3 萬至 8 萬元起</td>
+                <td>費用較親民且免手術，但體積較大易鬆動，牙床骨會隨時間吸收</td>
+              </tr>
+              <tr>
+                <td>植體覆蓋式活動假牙</td>
+                <td>預算不足以做全固定式，或骨條件不適合固定式但希望假牙更穩者</td>
+                <td>約自然牙 40% 至 50%</td>
+                <td>中低（通常植入約 4 支植體搭配連接桿）</td>
+                <td>依植體支數與假牙設計而定</td>
+                <td>較傳統活動假牙穩固，但仍須每天取下清潔並定期更換卡榫</td>
+              </tr>
+              <tr>
+                <td><a href="https://yttsd.com/all-on-4-%E5%85%A8%E5%8F%A3%E9%87%8D%E5%BB%BA-%E5%85%A8%E5%8F%A3%E9%80%9F%E5%AE%9A%E6%A4%8D%E7%89%99/" target="_blank" rel="noopener noreferrer">All-on-4</a>／<a href="https://yttsd.com/bio-all-x-%E5%85%A8%E5%8F%A3%E9%87%8D%E5%BB%BA-%E7%A2%A7%E6%AD%90%E9%81%A9-%E6%A4%8D%E7%89%99-%E5%9B%BA%E5%AE%9A%E5%85%A8%E9%A1%8E%E7%89%99%E6%A9%8B/" target="_blank" rel="noopener noreferrer">Bio-All-X</a> 全顎固定植牙</td>
+                <td>大範圍缺牙、骨頭已萎縮但希望配戴固定假牙者</td>
+                <td>良好（約自然牙 80% 以上）</td>
+                <td>中等（單顎約 4 至 6 支植體，可減少大範圍補骨）</td>
+                <td>約 80 萬元起</td>
+                <td>條件符合者術後 1 至 2 天可裝戴臨時固定假牙，但須嚴格清潔假牙下方</td>
+              </tr>
+              <tr>
+                <td>全口逐顆／分區植牙（含<a href="https://yttsd.com/%E6%A4%8D%E7%89%99%E5%B8%B8%E8%A6%8B%E5%95%8F%E9%A1%8C/" target="_blank" rel="noopener noreferrer">單顆植牙評估</a>）</td>
+                <td>缺牙顆數多、齒槽骨量豐厚且預算充裕者</td>
+                <td>接近單顆真牙受力方式</td>
+                <td>較高（常需植入 6 至 8 支以上植體與補骨）</td>
+                <td>約 60 萬至 100 萬元以上</td>
+                <td>每顆獨立好清潔，但手術次數與整體療程時間通常長達 6 至 12 個月</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="table-footnote">※ 以上單顎費用區間均依 <a href="https://www-ws.gov.taipei/Download.ashx?u=LzAwMS9VcGxvYWQvNjg0L3JlbGZpbGUvNDczNDgvODE0MDkyNy8xMjg4NjI1NC00NzI5LTQzMjAtYTJkNy1iZTU1ZThlYjg1MDIucGRm&amp;n=6Ie65YyX5biC6Yar55mC5qmf5qeL54mZ56eR5pS26LK75qiZ5rqW6KGoKOWlieaguOeJiC0xMDkwMTE3KS5wZGY%3d&amp;icon=..pdf" target="_blank" rel="noopener noreferrer">《臺北市醫療機構牙科收費標準表》</a> 原則整理，實際總費用會因保留真牙數量、植體系統、補骨範圍、正式假牙材質與是否搭配舒眠麻醉而異，須經醫師現場檢查後提供完整書面報價。</p>
+        </div>
+        <div class="vc_empty_space"></div>
+      </div>
+    </section>
+
+    <!-- Row 8: 表 2 -->
+    <section class="vc_row">
+      <div class="vc_inner wpb_text_column">
+        <div class="table-wrap">
+          <p>若仍在猶豫該走保留自然牙路線還是全口植牙，可先用下表快速核對兩者的關鍵差異：</p>
+          <table class="yttsd-table">
+            <caption>有牙重建與無牙重建核心差異對照表</caption>
+            <thead>
+              <tr>
+                <th scope="col">決策面向</th>
+                <th scope="col">有牙重建（保留自然牙修復）</th>
+                <th scope="col">無牙重建（全口固定或活動假牙）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>核心治療目標</td>
+                <td>先控制牙周與根管問題，盡力留住堪用真牙並恢復咬合</td>
+                <td>拔除無法挽救的病灶齒，以植體或人工假牙重建全顎</td>
+              </tr>
+              <tr>
+                <td>常見評估條件</td>
+                <td>牙根周圍骨支撐仍足夠、牙齒磨耗但無無法修復之牙根斷裂</td>
+                <td>全口無牙、多顆重度鬆動無力承受假牙或反覆慢性感染</td>
+              </tr>
+              <tr>
+                <td>主要臨床優勢</td>
+                <td>保留自然牙周韌帶的壓力與冷熱回饋感，減少手術範圍</td>
+                <td>一次清除感染源並建立穩固假牙平面，改善咀嚼受限</td>
+              </tr>
+              <tr>
+                <td>療程大約期程</td>
+                <td>約 2 至 4 個月（含牙周穩定追蹤與假牙製作）</td>
+                <td>傳統活動假牙依試戴調整而定，固定植牙正式假牙多需 3 至 9 個月</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="vc_empty_space"></div>
+      </div>
+    </section>
+
+    <!-- Row 9: 雙專科為什麼需要一起評估 -->
+    <section class="vc_row">
+      <div class="vc_inner">
+        <div class="ultimate-heading">
+          <h2 class="ultimate-heading-title section-heading">為什麼全口重建需要口腔顎面外科與贋復專科一起評估？</h2>
+          <div class="ultimate-heading-sub">
+            <p>網路照片或單張平面 X 光只能看見牙齒表面，無法精確判讀三維齒槽骨寬度、神經血管距離，也看不出下顎閉合軌跡是否已長期偏移。因此全口重建不能只由手術醫師單獨決定植體位置，也無法只交給假牙醫師單獨設計外型，必須透過雙專科共同看同一份檢查資料來制定治療計畫。</p>
+          </div>
+        </div>
+        <div class="vc_empty_space"></div>
+      </div>
+    </section>
+
+    <!-- Row 10: 雙專科三階段 -->
+    <section class="vc_row">
+      <div class="vc_inner wpb_text_column">
+        <p>在悅庭，雙專科團隊與院內技師會依照三個前後銜接的階段協作：</p>
+        <h3><strong>階段一｜口腔顎面外科評估地基與手術安全</strong></h3>
+        <p>由口腔顎面外科醫師檢視 3D 電腦斷層（CBCT），確認齒槽骨厚度、上顎竇與下齒槽神經安全距離，並整合高齡或慢性病患者的用藥與全身風險評估，必要時會同<a href="https://yttsd.com/%E7%89%99%E5%91%A8%E7%97%85%E6%B2%BB%E7%99%82-%E9%9B%B7%E5%B0%84%E7%89%99%E5%91%A8%E7%97%85-%E7%89%99%E5%91%A8%E5%81%A5%E5%BA%B7%E4%B8%AD%E5%BF%83/" target="_blank" rel="noopener noreferrer">牙周健康中心</a>控制牙周發炎。</p>
+        <h3><strong>階段二｜贋復補綴專科規劃留牙與咬合設計</strong></h3>
+        <p>由贋復專科醫師負責判斷哪些自然牙值得保留、重建合適的咬合垂直高度，並採取「以終為始」的方式反推假牙受力分布與植體角度。</p>
+        <h3><strong>階段三｜院內牙體技術師同步調整與舒眠支援</strong></h3>
+        <p>院內<a href="https://yttsd.com/%E6%99%BA%E8%83%BD%E7%A7%91%E6%8A%80%E7%A0%94%E7%99%BC%E4%B8%AD%E5%BF%83/" target="_blank" rel="noopener noreferrer">智能科技研發中心</a>的國家考試合格牙體技術師團隊與醫師同樓層即時微調臨時假牙與假牙外型，若患者對長時間張口或手術感到極度焦慮，亦可事前由麻醉專科評估搭配 <a href="https://yttsd.com/%E8%88%92%E7%9C%A0%E6%B2%BB%E7%99%82-%E6%82%85%E5%BA%ADtci%E8%88%92%E7%9C%A0%E6%A4%8D%E7%89%99/" target="_blank" rel="noopener noreferrer">TCI 舒眠治療</a>。</p>
+        <p>悅庭全口重建核心團隊由以下四位專科醫師依專長分責銜接：</p>
+        <div class="vc_empty_space"></div>
+      </div>
+    </section>
+
+    <!-- Row 11: 四位核心團隊卡片 (trx_team: 王、李、黃、葉) -->
+    <section class="vc_row">
+      <div class="vc_inner">
+        <div class="trx-team-grid">
+          <div class="trx-team-item">
+            <div class="trx-team-avatar">
+              <img src="https://yttsd.com/wp-content/uploads/2021/04/%E7%8E%8B%E5%B7%8D%E7%A9%86%E9%86%AB%E5%B8%AB-202210-%E6%82%85%E5%BA%AD%E7%89%99%E9%86%AB-%E5%8F%B0%E5%8C%97%E7%89%99%E9%86%AB%E6%8E%A8%E8%96%A6_%E6%AD%A3%E6%96%B9%E5%BD%A2.jpg" alt="王巍穆醫師">
+            </div>
+            <div class="trx-team-name">王巍穆醫師（植牙重建暨國際醫療部主任／贋復學會與顱顎障礙學會專科醫師）</div>
+            <div class="trx-team-pos">主責全口重建整體計畫統籌、保留自然牙或改採 All-on-4/5/6 的分流決策，以及咬合高度與最終假牙結構設計。</div>
+          </div>
+          <div class="trx-team-item">
+            <div class="trx-team-avatar">
+              <img src="https://yttsd.com/wp-content/uploads/2021/04/%E6%9D%8E%E6%89%BF%E7%BF%B0%E9%86%AB%E5%B8%AB-202106-%E6%82%85%E5%BA%AD%E7%89%99%E9%86%AB-%E5%8F%B0%E5%8C%97%E7%89%99%E9%86%AB%E6%8E%A8%E8%96%A6S.jpg" alt="李承翰醫師">
+            </div>
+            <div class="trx-team-name">李承翰醫師（整合醫療中心主任／衛福部定贋復補綴專科醫師）</div>
+            <div class="trx-team-pos">主責重度磨耗與咬合崩塌患者的微創咬合重建、下顎運動追蹤整合，以及高強度全瓷假牙與貼片協作。</div>
+          </div>
+          <div class="trx-team-item">
+            <div class="trx-team-avatar">
+              <img src="https://yttsd.com/wp-content/uploads/2021/03/%E9%BB%83%E5%82%B3%E8%B2%B4%E9%86%AB%E5%B8%AB-202107-%E6%82%85%E5%BA%AD%E7%89%99%E9%86%AB-%E5%8F%B0%E5%8C%97%E7%89%99%E9%86%AB%E6%8E%A8%E8%96%A6R-%E6%AD%A3%E6%96%B9%E5%BD%A2.png" alt="黃傳貴副院長">
+            </div>
+            <div class="trx-team-name">黃傳貴副院長（副院長／中華民國口腔顎面外科專科醫師）</div>
+            <div class="trx-team-pos">主責高風險慢性病或銀髮族手術風險把關、全顎植牙地基重建與電腦輔助導航植牙外科執行。</div>
+          </div>
+          <div class="trx-team-item">
+            <div class="trx-team-avatar">
+              <img src="https://yttsd.com/wp-content/uploads/2024/02/052025_%E6%82%85%E5%BA%AD%E5%AE%98%E6%96%B9%E5%BD%A2%E8%B1%A1%E7%85%A7_%E8%91%89%E5%BA%AD%E7%AD%A0%E9%86%AB%E5%B8%AB%EF%BC%BF%E6%96%B9%E5%BD%A2-e1759396494200.png" alt="葉庭筠醫師">
+            </div>
+            <div class="trx-team-name">葉庭筠醫師（植牙重建部主治醫師／衛福部部定口腔顎面外科專科醫師）</div>
+            <div class="trx-team-pos">主責困難拔牙、嚴重骨缺損補骨重建、鼻竇與軟組織手術控制及導引式手術植入。</div>
+          </div>
+        </div>
+        <div class="vc_empty_space"></div>
+      </div>
+    </section>
+
+    <!-- Row 12: 數位導航、下顎動態追蹤與院內牙技中心如何改變治療決策 -->
+    <section class="vc_row">
+      <div class="vc_inner">
+        <div class="ultimate-heading">
+          <h2 class="ultimate-heading-title section-heading">數位導航、下顎動態追蹤與院內牙技中心如何改變治療決策？</h2>
+          <div class="ultimate-heading-sub">
+            <p>高階設備真正的臨床價值在於讓醫師在術前看清風險、在術中保留安全回退餘地，以及讓假牙在戴上正式成品前就先經過實際試咬驗證，而不是單純比較儀器名稱。</p>
+          </div>
+        </div>
+        <div class="vc_empty_space"></div>
+      </div>
+    </section>
+
+    <!-- Row 13: 達文西微創咬合重建（左文右圖 19345） -->
+    <section class="vc_row">
+      <div class="vc_inner two-col-grid">
+        <div class="wpb_text_column">
+          <h3><b>微創咬合重建與下顎動態追蹤如何幫助保留真牙？</b></h3>
+          <p>對於牙齒磨短、<a href="https://yttsd.com/%E7%A3%A8%E7%89%99-%E7%9D%A1%E8%A6%BA%E7%A3%A8%E7%89%99-%E5%92%80%E5%9A%BC%E8%82%8C-%E5%92%AC%E8%82%8C-%E6%B2%BB%E7%99%82/" target="_blank" rel="noopener noreferrer">夜間磨牙</a>或酸蝕導致咬合塌陷的患者，歐洲重度牙齒磨耗治療指引指出，臨床應先釐清病因與磨耗進展，並優先考慮微創黏著修復策略<sup>[1]</sup>。在悅庭，我們運用獲得經濟部智慧財產局<a href="https://yttsd.com/%E6%AD%B7%E5%B9%B4%E7%8D%B2%E7%8D%8E/#2021-%E9%81%94%E6%96%87%E8%A5%BF%E5%BE%AE%E5%89%B5%E5%B0%88%E5%88%A9" target="_blank" rel="noopener noreferrer">發明專利（第 I747764 號）</a>的<a href="https://yttsd.com/%E5%92%AC%E5%90%88%E9%87%8D%E5%BB%BA-%E9%81%94%E6%96%87%E8%A5%BF%E5%B0%8E%E5%BC%95%E5%BC%8F%E5%BE%AE%E5%89%B5%E5%92%AC%E5%90%88%E9%87%8D%E5%BB%BA/" target="_blank" rel="noopener noreferrer">達文西導引式微創磨除導板</a>，輔助醫師精準控制修磨厚度並保留珍貴琺瑯質。</p>
+          <p>同時搭配名為 SICAT JMT 的下顎運動追蹤設備與虛擬咬合器，把患者真實張閉口與咀嚼滑動路徑數位化後放入設計模型。近期系統性回顧研究顯示，數位下顎運動追蹤與虛擬咬合器在靜態模擬具備臨床參考價值，但動態模擬誤差仍受掃描與定位影響，因此所有數位設計仍須經過實際口內試咬與微調驗證，才能確保使用舒適<sup>[2][3]</sup>。</p>
+        </div>
+        <div class="vc_single_image">
+          <img src="https://yttsd.com/wp-content/uploads/2021/06/%E5%92%AC%E5%90%88%E9%87%8D%E5%BB%BA-%E9%81%94%E6%96%87%E8%A5%BF%E5%B0%8E%E5%BC%95%E5%BC%8F%E5%BE%AE%E5%89%B5%E5%92%AC%E5%90%88%E9%87%8D%E5%BB%BA%E6%B5%81%E7%A8%8B-%E6%82%85%E5%BA%AD%E7%89%99%E9%86%AB-%E5%8F%B0%E5%8C%97.jpg" alt="達文西導引式微創咬合重建流程（圖片 ID 19345）">
+        </div>
+      </div>
+      <div class="vc_empty_space"></div>
+    </section>
+
+    <!-- Row 14: 4D 動態導航與靜態導板（左文右圖 29723） -->
+    <section class="vc_row">
+      <div class="vc_inner two-col-grid">
+        <div class="wpb_text_column">
+          <h3><b>4D 動態導航、靜態導板與術中安全回退機制</b></h3>
+          <p>在必須進入全口植牙的個案中，醫師會依齒槽骨與開口度條件，選擇使用 <a href="https://yttsd.com/%E6%82%85%E5%BA%AD%E7%89%99%E9%86%AB-%E7%89%99%E7%A7%91%E8%A8%AD%E5%82%99/dentsply-sirona-primeprint-3d-%E5%88%97%E5%8D%B0%E6%A9%9F/" target="_blank" rel="noopener noreferrer">3D 列印手術導板</a>（含獲得<a href="https://yttsd.com/%E6%AD%B7%E5%B9%B4%E7%8D%B2%E7%8D%8E/#2020-%E7%A2%A7%E6%AD%90%E9%81%A9%E5%8F%B0%E7%81%A3%E5%B0%88%E5%88%A9" target="_blank" rel="noopener noreferrer">新型第 M593244 號專利</a>的 <a href="https://yttsd.com/bio-all-x-%E5%85%A8%E5%8F%A3%E9%87%8D%E5%BB%BA-%E7%A2%A7%E6%AD%90%E9%81%A9-%E6%A4%8D%E7%89%99-%E5%9B%BA%E5%AE%9A%E5%85%A8%E9%A1%8E%E7%89%99%E6%A9%8B/" target="_blank" rel="noopener noreferrer">Bio-All-X 碧歐適導板系統</a>）或透過即時影像追蹤鑽針深度的 <a href="https://yttsd.com/navident-evo-dynamic-navigation-implant-%E5%B0%8E%E8%88%AA%E6%A4%8D%E7%89%99%E7%B3%BB%E7%B5%B1/" target="_blank" rel="noopener noreferrer">4D 動態導航植牙系統</a>與<a href="https://yttsd.com/%E6%82%85%E5%BA%AD%E7%89%99%E9%86%AB-%E7%89%99%E7%A7%91%E8%A8%AD%E5%82%99/" target="_blank" rel="noopener noreferrer">全院數位設備體系</a>。系統性回顧證實，電腦輔助<a href="https://yttsd.com/%E5%B0%8E%E8%88%AA%E6%A4%8D%E7%89%99-%E5%82%B3%E7%B5%B1%E6%A4%8D%E7%89%99-%E6%89%8B%E8%A1%93%E5%B0%8E%E5%BC%95%E6%9D%BF-%E6%AF%94%E8%BC%83/" target="_blank" rel="noopener noreferrer">靜態導板與動態導航</a>相比傳統徒手操作都能降低位置偏差，且兩者在整體幾何精度上相近，但設備仍須依賴術中骨質確認與安全距離控制，導航輔助並不代表所有病例皆可免翻瓣或不痛<sup>[4]</sup>。</p>
+        </div>
+        <div class="vc_single_image">
+          <img src="https://yttsd.com/wp-content/uploads/2023/06/%E4%BA%BA%E5%B7%A5%E6%A4%8D%E7%89%99-%E6%BA%AB%E6%9F%94%E6%A4%8D%E7%89%99-4D%E5%B0%8E%E8%88%AA%E6%A4%8D%E7%89%99-%E6%95%B8%E4%BD%8D%E6%A4%8D%E7%89%99-%E5%BE%AE%E5%89%B5%E6%A4%8D%E7%89%99-%E6%82%85%E5%BA%AD%E7%89%99%E9%86%AB-%E5%8F%B0%E5%8C%97.jpg" alt="4D 動態導航植牙監控畫面（圖片 ID 29723）">
+        </div>
+      </div>
+      <div class="vc_empty_space"></div>
+    </section>
+
+    <!-- Row 15: 安全回退機制（左圖 29728 右文） -->
+    <section class="vc_row">
+      <div class="vc_inner two-col-grid">
+        <div class="vc_single_image">
+          <img src="https://yttsd.com/wp-content/uploads/2023/06/%E4%BA%BA%E5%B7%A5%E6%A4%8D%E7%89%99-%E6%BA%AB%E6%9F%94%E6%A4%8D%E7%89%99-%E6%A4%8D%E7%89%99%E6%89%8B%E8%A1%93%E5%B0%8E%E6%9D%BF-%E6%95%B8%E4%BD%8D%E6%A4%8D%E7%89%99-%E5%BE%AE%E5%89%B5%E6%A4%8D%E7%89%99-%E6%82%85%E5%BA%AD%E7%89%99%E9%86%AB-%E5%8F%B0%E5%8C%97.jpg" alt="植牙手術導板實拍（圖片 ID 29728）">
+        </div>
+        <div class="wpb_text_column">
+          <p>此外，臨床雖證實上顎全口植牙在嚴格條件下可行立即負載<sup>[5]</sup>，但悅庭團隊在手術當下仍設有一套安全回退機制。只要植入植體後的鎖定穩定度（扭力與共振測試）未達負荷標準，手術醫師與贋復醫師會當場停止立即裝戴固定臨時假牙，改採讓植體在牙齦下安靜癒合的分階段路徑，保護地基不受過早咬合力破壞。</p>
+        </div>
+      </div>
+      <div class="vc_empty_space"></div>
+    </section>
+
+    <!-- Row 16: 智能科技研發中心專利（左文右圖 20187） -->
+    <section class="vc_row">
+      <div class="vc_inner two-col-grid">
+        <div class="wpb_text_column">
+          <h3><b>院內智能科技研發中心與 PMMA 臨時假牙試戴</b></h3>
+          <p>悅庭於院內設立的智能科技研發中心累積多項經官方認可的<a href="https://yttsd.com/%E6%AD%B7%E5%B9%B4%E7%8D%B2%E7%8D%8E/" target="_blank" rel="noopener noreferrer">臨床專利與國家新創獎紀錄</a>，包括 <a href="https://yttsd.com/%E6%AD%B7%E5%B9%B4%E7%8D%B2%E7%8D%8E/#2024-%E5%9C%8B%E5%AE%B6%E6%96%B0%E5%89%B5%E7%8D%8E" target="_blank" rel="noopener noreferrer">2024 年第 21 屆國家新創獎</a>（臨床新創組｜3D 列印輔助全導引雷射微創全口重建手術，並於 <a href="https://yttsd.com/%E6%AD%B7%E5%B9%B4%E7%8D%B2%E7%8D%8E/#2026-%E5%9C%8B%E5%AE%B6%E6%96%B0%E5%89%B5%E7%B2%BE%E9%80%B2%E7%8D%8E-%E5%85%A8%E5%8F%A3%E9%87%8D%E5%BB%BA" target="_blank" rel="noopener noreferrer">2026 年再獲第 23 屆國家新創精進獎</a>），以及 2025 年多項假牙模擬與製造套件專利（<a href="https://yttsd.com/%E6%AD%B7%E5%B9%B4%E7%8D%B2%E7%8D%8E/#2025-%E8%B4%8B%E5%BE%A9%E9%AB%94%E8%A3%BD%E9%80%A0%E5%A5%97%E4%BB%B6%E5%B0%88%E5%88%A9" target="_blank" rel="noopener noreferrer">新型第 M670332 號</a>、<a href="https://yttsd.com/%E6%AD%B7%E5%B9%B4%E7%8D%B2%E7%8D%8E/#2025-%E5%81%87%E7%89%99%E6%A8%A1%E6%93%AC%E8%A8%AD%E5%82%99%E5%B0%88%E5%88%A9" target="_blank" rel="noopener noreferrer">新型第 M672862 號</a>、<a href="https://yttsd.com/%E6%AD%B7%E5%B9%B4%E7%8D%B2%E7%8D%8E/#2025-%E9%9B%AA%E6%9B%9C%E7%93%B7%E8%B1%90%E8%98%8A%E5%85%89%E5%B0%88%E5%88%A9" target="_blank" rel="noopener noreferrer">發明第 I908658 號</a>）。</p>
+        </div>
+        <div class="vc_single_image">
+          <img src="https://yttsd.com/wp-content/uploads/2021/06/%E6%99%BA%E8%83%BD%E7%A7%91%E6%8A%80%E7%A0%94%E7%99%BC%E4%B8%AD%E5%BF%83-%E9%AB%98%E7%A7%91%E6%8A%80%E8%A8%AD%E5%82%99%E5%84%80%E5%99%A8-%E6%82%85%E5%BA%AD%E7%89%99%E9%86%AB-%E5%8F%B0%E5%8C%97%E7%89%99%E9%86%AB%E6%8E%A8%E8%96%A6.jpg" alt="智能科技研發中心多軸切削設備（圖片 ID 20187）">
+        </div>
+      </div>
+      <div class="vc_empty_space"></div>
+    </section>
+
+    <!-- Row 17: PMMA 試戴（左圖 20188 右文） -->
+    <section class="vc_row">
+      <div class="vc_inner two-col-grid">
+        <div class="vc_single_image">
+          <img src="https://yttsd.com/wp-content/uploads/2021/06/%E6%99%BA%E8%83%BD%E7%A7%91%E6%8A%80%E7%A0%94%E7%99%BC%E4%B8%AD%E5%BF%83-%E5%B0%88%E6%A5%AD%E7%BE%8E%E5%AD%B8%E6%8A%80%E8%A1%93-%E6%82%85%E5%BA%AD%E7%89%99%E9%86%AB-%E5%8F%B0%E5%8C%97%E7%89%99%E9%86%AB%E6%8E%A8%E8%96%A6.jpg" alt="院內牙體技術師美學工藝（圖片 ID 20188）">
+        </div>
+        <div class="wpb_text_column">
+          <p>在實際療程中，<a href="https://yttsd.com/%E6%82%85%E5%BA%AD%E7%89%99%E9%86%AB-%E7%89%99%E7%A7%91%E8%A8%AD%E5%82%99/cerec-primescan-3d%E5%8F%A3%E6%8E%83%E6%A9%9F/" target="_blank" rel="noopener noreferrer">口內掃描器</a>收集的資料與數位模型設計（CAD/CAM）都會先製作成一種名為 PMMA 的過渡期樹脂臨時假牙。這符合 2025 年微創全口重建共識中將咬合垂直高度評估期作為期待管理與風險控制工具的原則<sup>[6]</sup>，讓患者先戴著臨時假牙實際吃東西、說話並確認臉型支撐，確認全部習慣且數據穩定後，再由院內牙技師複製該組數據<a href="https://yttsd.com/%E6%82%85%E5%BA%AD%E7%89%99%E9%86%AB-%E7%89%99%E7%A7%91%E8%A8%AD%E5%82%99/inlab-mcx5-3d%E9%BD%92%E9%9B%95%E4%BA%94%E8%BB%B8%E7%A0%94%E7%A3%A8%E6%A9%9F/" target="_blank" rel="noopener noreferrer">切削製作</a>最終正式假牙。</p>
+        </div>
+      </div>
+      <div class="vc_empty_space"></div>
+    </section>
+
+    <!-- Row 18: 案例標題 -->
+    <section class="vc_row">
+      <div class="vc_inner">
+        <div class="vc_empty_space"></div>
+        <div class="ultimate-heading">
+          <h2 class="ultimate-heading-title section-heading">悅庭全口重建真實案例參考：醫師如何判斷每顆牙的去留？</h2>
+          <div class="ultimate-heading-sub">
+            <p>判斷全口牙齒該留或該換，取決於骨量保存、患者慢性病控制與生活接受度。以下 4 則公開案例呈現了悅庭面對不同口腔條件時的真實決策思路：</p>
+          </div>
+        </div>
+        <div class="vc_empty_space"></div>
+      </div>
+    </section>
+
+    <!-- Row 19: 案例情境一 (19074) -->
+    <section class="vc_row">
+      <div class="vc_inner two-col-grid">
+        <div class="vc_single_image">
+          <img src="https://yttsd.com/wp-content/uploads/2021/05/%E5%92%AC%E5%90%88%E9%87%8D%E5%BB%BA-%E5%85%A8%E7%93%B7%E5%86%A0-%E5%8F%A3%E8%85%94%E9%87%8D%E5%BB%BA%E5%89%8D%E5%BE%8C%E6%AF%94%E8%BC%83-%E6%82%85%E5%BA%AD%E7%89%99%E9%86%AB-%E5%8F%B0%E5%8C%97.jpg" alt="咬合重建全瓷冠前後對比案例（圖片 ID 19074）">
+        </div>
+        <div class="wpb_text_column">
+          <h3><strong>情境一｜咬合塌陷合併吞嚥困難的全瓷咬合重建</strong></h3>
+          <p>患者因前牙及後牙缺損嚴重影響咬合與吞嚥功能，透過系統性全口檢查與全瓷修復重建上下顎咬合高度，在保留既有真牙基礎上重新找回咀嚼支撐與外觀協調。詳見<a href="https://yttsd.com/portfolio/%E5%92%AC%E5%90%88%E9%87%8D%E5%BB%BA-%E5%90%9E%E5%9A%A5%E5%9B%B0%E9%9B%A3-%E5%8F%A3%E8%85%94%E9%87%8D%E5%BB%BA-%E5%85%A8%E7%93%B7%E5%86%A0-%E5%8F%B0%E5%8C%97/" target="_blank" rel="noopener noreferrer">吞嚥與咀嚼不全患者的全口咬合重建案例</a>。</p>
+        </div>
+      </div>
+      <div class="vc_empty_space"></div>
+    </section>
+
+    <!-- Row 20: 案例情境二 (26601) -->
+    <section class="vc_row">
+      <div class="vc_inner two-col-grid">
+        <div class="vc_single_image">
+          <img src="https://yttsd.com/wp-content/uploads/2022/07/unnamed-21.png" alt="牙周病合併缺牙分階段保牙重建案例（圖片 ID 26601）">
+        </div>
+        <div class="wpb_text_column">
+          <h3><strong>情境二｜牙周病合併缺牙的分階段保牙重建</strong></h3>
+          <p>一名同時面對嚴重牙周破壞、缺牙與牙齒移位的患者，原擔心必須全口拔除，團隊評估後保留仍具條件的自然牙，依序安排牙周治療、矯正調整齒位、補骨與局部植牙修復。詳見<a href="https://yttsd.com/portfolio/%E5%85%A8%E5%8F%A3%E9%87%8D%E5%BB%BA-%E7%89%99%E5%91%A8%E7%97%85%E6%B2%BB%E7%99%82-%E6%A1%88%E4%BE%8B/" target="_blank" rel="noopener noreferrer">牙周病合併缺牙兩年分階段全口重建真實案例</a>。</p>
+        </div>
+      </div>
+      <div class="vc_empty_space"></div>
+    </section>
+
+    <!-- Row 21: 案例情境三 (26777) -->
+    <section class="vc_row">
+      <div class="vc_inner two-col-grid">
+        <div class="vc_single_image">
+          <img src="https://yttsd.com/wp-content/uploads/2022/08/unnamed-22.png" alt="舊牙橋換 Bio-All-X 全口固定牙橋劉女士案例（圖片 ID 26777）">
+        </div>
+        <div class="wpb_text_column">
+          <h3><strong>情境三｜大範圍舊牙橋破損改採固定全顎重建</strong></h3>
+          <p>劉女士因長期配戴舊式牙橋導致支台牙受損與大範圍缺牙，評估剩餘齒質支撐不足後，採用 Bio-All-X 碧歐適固定全顎牙橋重建方式建立穩固咀嚼平面。詳見<a href="https://yttsd.com/portfolio/bio-all-x-%E7%A2%A7%E6%AD%90%E9%81%A9%E6%A4%8D%E7%89%99%E5%BC%8F%E5%9B%BA%E5%AE%9A%E5%85%A8%E9%A1%8E%E7%89%99%E6%A9%8B-%E5%8A%89%E5%A5%B3%E5%A3%AB%E6%A1%88%E4%BE%8B/" target="_blank" rel="noopener noreferrer">舊牙橋換全口固定牙橋（劉女士）真實案例</a>。</p>
+        </div>
+      </div>
+      <div class="vc_empty_space"></div>
+    </section>
+
+    <!-- Row 22: 案例情境四 (22220) -->
+    <section class="vc_row">
+      <div class="vc_inner two-col-grid">
+        <div class="vc_single_image">
+          <img src="https://yttsd.com/wp-content/uploads/2021/10/-e1634888486947.jpg" alt="商瓊文醫師 All-on-4 患者案例（圖片 ID 22220）">
+        </div>
+        <div class="wpb_text_column">
+          <h3><strong>情境四｜原有假牙與殘牙支撐不足的 All-on-4 重建</strong></h3>
+          <p>本身同為醫療人員的患者因全口牙況失衡前來評估，經確認留牙條件有限後，規劃進行 All-on-4 全口速定植牙完成上顎與下顎固定支撐。詳見<a href="https://yttsd.com/portfolio/%E5%95%86%E7%93%8A%E6%96%87%E9%86%AB%E5%B8%ABall-on-4%E6%82%A3%E8%80%85%E6%A1%88%E4%BE%8B/" target="_blank" rel="noopener noreferrer">同為醫師患者的 All-on-4 全口重建案例</a>。</p>
+        </div>
+      </div>
+      <div class="vc_empty_space"></div>
+    </section>
+
+    <!-- Row 23: 評估 4 步驟 -->
+    <section class="vc_row">
+      <div class="vc_inner">
+        <div class="ultimate-heading">
+          <h2 class="ultimate-heading-title section-heading">來悅庭做全口重建評估會經歷哪 4 個步驟？有哪些治療限制？</h2>
+          <div class="ultimate-heading-sub">
+            <p>無論你是想保牙或評估全顎植牙，初次到院都以檢查與資訊釐清為主，不會強迫當天決定任何不可逆手術。實際就診將依以下四個步驟推進：</p>
+          </div>
+        </div>
+        <div class="vc_empty_space"></div>
+        <div class="four-col-steps">
+          <div class="step-card">
+            <h3>完整數位影像與口腔條件檢查：</h3>
+            <div class="step-card-body">進行全口 3D 電腦斷層（CBCT）、數位口內掃描、牙周囊袋深度探測與咬合記錄，收集完整的骨量與牙周數據。</div>
+          </div>
+          <div class="step-card">
+            <h3>雙專科聯診判讀與書面方案比對</h3>
+            <div class="step-card-body">由口腔顎面外科與贋復補綴專科醫師共同說明哪些牙齒能留、有哪些替代方案，並提供拆解各階段項目的透明書面報價。</div>
+          </div>
+          <div class="step-card">
+            <h3>階段治療與 PMMA 臨時假牙試戴</h3>
+            <div class="step-card-body">依方案先處理牙周與需要治療的牙齒，或進行導引植牙與<a href="https://yttsd.com/%E6%A4%8D%E7%89%99%E8%A3%9C%E9%AA%A8-%E8%A3%9C%E9%AA%A8%E6%89%8B%E8%A1%93-%E8%87%AA%E9%AB%94%E8%A3%9C%E9%AA%A8-%E9%AA%A8%E7%86%B1%E7%8B%97%E5%86%8D%E7%94%9F%E8%A1%93/" target="_blank" rel="noopener noreferrer">補骨</a>，待條件穩定後先配戴 PMMA 過渡假牙於日常進食與說話中調整至舒適定位。</div>
+          </div>
+          <div class="step-card">
+            <h3>正式假牙交付與定期維護</h3>
+            <div class="step-card-body">於院內牙技團隊輔助下完成正式全瓷或複合樹脂假牙製作與咬合確認，交付後建議維持每 3 至 6 個月定期回診清潔與追蹤咬合。</div>
+          </div>
+        </div>
+        <div class="vc_empty_space"></div>
+      </div>
+    </section>
+
+    <!-- Row 24: 醫療限制框 -->
+    <section class="vc_row">
+      <div class="vc_inner">
+        <div class="vc_message">
+          <span class="vc_message-icon" aria-hidden="true">!</span>
+          <p>下列族群須由醫師評估後先暫緩手術或轉請原診治科別共照：</p>
+          <ul>
+            <li>糖化血色素控制不穩的高血糖患者</li>
+            <li>處於急性牙周或根尖膿腫感染期未控制者</li>
+            <li>長期使用特定雙磷酸鹽或抗骨吸收<a href="https://yttsd.com/%E9%8A%80%E9%AB%AE%E6%97%8F%E6%A4%8D%E7%89%99-%E9%AB%98%E9%BD%A1%E6%A4%8D%E7%89%99-%E9%95%B7%E8%BC%A9%E6%A4%8D%E7%89%99%E9%A2%A8%E9%9A%AA/" target="_blank" rel="noopener noreferrer">骨質疏鬆藥物尚未停藥評估者</a></li>
+            <li>嚴重張口受限或骨量極度不足須先採分階段增骨的患者，皆不宜強行一次完成或立即負載假牙。</li>
+          </ul>
+        </div>
+        <div class="vc_empty_space"></div>
+      </div>
+    </section>
+
+    <!-- Row 25: FAQ -->
+    <section class="vc_row">
+      <div class="vc_inner wpb_text_column">
+        <h2><b>全口重建常見問題 FAQ</b></h2>
+
+        <h3><b>Q1：全口重建一定要把牙齒全部拔掉嗎？</b></h3>
+        <p>不一定，悅庭會先評估保留自然牙的可能性。若經全口 3D 斷層與牙周檢查確認仍有堪用牙根與齒質，醫師會優先討論局部修復、微創咬合重建或混合式重建，唯有剩餘自然牙確定無法保留或無法提供穩固支撐時，才需要考慮 All-on-4 等全顎方案。</p>
+
+        <h3><b>Q2：All-on-4 一日全口重建手術當天就可以正常吃硬的食物嗎？</b></h3>
+        <p>無法馬上大口啃咬硬物。符合骨質與初期穩定度條件的患者，術後 1 至 2 天內可裝戴「過渡期臨時固定假牙」恢復外觀與基本社交，但骨頭與植體整合仍需約 3 至 6 個月（若需補骨則可能更長），期間飲食應以軟質為主，待正式假牙交付後再循序恢復正常飲食。</p>
+
+        <h3><b>Q3：全口重建的費用為什麼落差這麼大？有健保或保險可以理賠嗎？</b></h3>
+        <p>單顎費用從傳統活動假牙約 3 萬至 8 萬元起，到保留自然牙修復數萬至數十萬元，乃至 All-on-4 約 80 萬元起，差異來自保留真牙數量、植體支數、補骨需求、假牙材質與麻醉方式，均依<a href="https://www-ws.gov.taipei/Download.ashx?u=LzAwMS9VcGxvYWQvNjg0L3JlbGZpbGUvNDczNDgvODE0MDkyNy8xMjg4NjI1NC00NzI5LTQzMjAtYTJkNy1iZTU1ZThlYjg1MDIucGRm&amp;n=6Ie65YyX5biC6Yar55mC5qmf5qeL54mZ56eR5pS26LK75qiZ5rqW6KGoKOWlieaguOeJiC0xMDkwMTE3KS5wZGY%3d&amp;icon=..pdf" target="_blank" rel="noopener noreferrer">《臺北市醫療機構牙科收費標準表》</a>原則訂定。全民健保主要給付拔牙或部分活動假牙相關條件，自費手術是否理賠則須視個人商業保險條款而定。</p>
+
+        <h3><b>Q4：有嚴重牙周病、糖尿病或骨質疏鬆，也可以做全口重建嗎？</b></h3>
+        <p>多數慢性病患者經穩定控制並配合評估後仍有機會進行全口重建。例如牙周病須先透過<a href="https://yttsd.com/%E7%89%99%E5%91%A8%E7%97%85-lattes%E6%8B%BF%E9%90%B5%E7%89%99%E5%91%A8%E6%B2%BB%E7%99%82/" target="_blank" rel="noopener noreferrer">水雷射</a>或<a href="https://yttsd.com/%E7%89%99%E5%91%A8%E7%97%85%E8%B2%BB%E7%94%A8-%E5%81%A5%E4%BF%9D%E7%B5%A6%E4%BB%98-%E8%87%AA%E8%B2%BB%E6%B2%BB%E7%99%82/" target="_blank" rel="noopener noreferrer">基礎治療</a>控制發炎，<a href="https://yttsd.com/%E7%B3%96%E5%B0%BF%E7%97%85%E8%88%87%E7%89%99%E5%91%A8%E7%97%85-%E5%AE%B6%E9%86%AB%E8%88%87%E7%89%99%E7%A7%91%E8%A7%A3%E6%9E%90/" target="_blank" rel="noopener noreferrer">糖尿病</a>須先檢驗糖化血色素確認控制穩定，若有骨質疏鬆注射或用藥史則須由口腔顎面外科醫師依實務指引評估顎骨癒合風險後再安排時程。</p>
+
+        <h3><b>Q5：全口重建同時由口腔外科與贋復專科醫師評估有什麼好處？</b></h3>
+        <p>口腔顎面外科醫師專精齒槽骨條件、神經血管安全距離、補骨手術與全身性疾病風險控制，贋復補綴專科醫師則負責長遠的咬合受力分布、假牙結構與美觀比例。雙專科在術前就看著同一份 3D 資料共同定案，能減少只看手術位置卻不好做假牙、或假牙設計與骨頭位置不配合的溝通落差。</p>
+
+        <h3><b>Q6：在別家診所被建議全口拔牙或說骨頭不夠不能植牙，可以找悅庭評估第二意見嗎？</b></h3>
+        <p>可以，許多患者在做出不可逆的全口拔牙決定前都會帶著既有影像尋求第二意見。建議攜帶他院拍攝的 X 光片或治療計畫書前來，悅庭雙專科醫師會協助重新確認是否有能保留的自然牙、現有骨量能否配合數位導引植牙或分階段補骨，讓你在充分比較選項後再安心決定。</p>
+
+        <div class="vc_empty_space"></div>
+      </div>
+    </section>
+
+    <!-- Row 26: CTA -->
+    <section class="vc_row">
+      <div class="vc_inner wpb_text_column">
+        <h2><b>不確定口內的牙齒該先保留，還是需要規劃全口重建嗎？</b></h2>
+        <p>到院初診評估時，口腔顎面外科與贋復補綴專科團隊會配合 3D 電腦斷層與口掃檢查，為你釐清「還有哪些牙能留」、「不拔牙與全口植牙各自的做法與限制」，並提供完整的分段書面報價，初次看診以檢查與說明為主，不會強迫當天決定治療。</p>
+        <div class="trx-btn-wrap">
+          <a class="trx-btn" href="https://line.me/R/ti/p/%400800888153tw" target="_blank" rel="noopener noreferrer">預約雙專科全口重建初診評估，由醫師為你檢視影像與留牙條件</a>
+        </div>
+        <div class="vc_empty_space"></div>
+      </div>
+    </section>
+
+    <!-- Row 27: 延伸閱讀 -->
+    <section class="vc_row">
+      <div class="vc_inner wpb_text_column">
+        <h2><b>延伸閱讀</b></h2>
+        <ul>
+          <li>想一次看懂各種重建方式、健保補助細節與保險理賠注意事項：<a href="https://yttsd.com/%E5%85%A8%E5%8F%A3%E9%87%8D%E5%BB%BA-%E7%A8%AE%E9%A1%9E-%E8%B2%BB%E7%94%A8-%E5%B8%B8%E8%A6%8B%E5%95%8F%E9%A1%8C/" target="_blank" rel="noopener noreferrer">全口重建種類有哪些？有牙 vs 無牙重建怎麼選與費用解析</a></li>
+          <li>正在比較全口固定植牙究竟要植 4 支、5 支還是 6 支比較穩定：<a href="https://yttsd.com/all-on-4-5-6-%E5%85%A8%E5%8F%A3%E9%87%8D%E5%BB%BA-%E4%BA%BA%E5%B7%A5%E6%A4%8D%E7%89%99-%E5%88%86%E6%9E%90/" target="_blank" rel="noopener noreferrer">All-on-4、All-on-5、All-on-6 差在哪？植體支數與費用判斷指南</a></li>
+          <li>牙齒嚴重磨耗但不想全部拔除或大範圍磨小真牙：<a href="https://yttsd.com/%E5%92%AC%E5%90%88%E9%87%8D%E5%BB%BA-%E9%81%94%E6%96%87%E8%A5%BF%E5%B0%8E%E5%BC%95%E5%BC%8F%E5%BE%AE%E5%89%B5%E5%92%AC%E5%90%88%E9%87%8D%E5%BB%BA/" target="_blank" rel="noopener noreferrer">達文西導引式微創咬合重建介紹</a></li>
+          <li>想深入了解大範圍缺牙不補骨也能評估的專利固定牙橋方式：<a href="https://yttsd.com/bio-all-x-%E5%85%A8%E5%8F%A3%E9%87%8D%E5%BB%BA-%E7%A2%A7%E6%AD%90%E9%81%A9-%E6%A4%8D%E7%89%99-%E5%9B%BA%E5%AE%9A%E5%85%A8%E9%A1%8E%E7%89%99%E6%A9%8B/" target="_blank" rel="noopener noreferrer">Bio-All-X 碧歐適植牙式固定全顎牙橋療程說明</a></li>
+          <li>對看牙聲音與長時間手術有恐懼，想了解安全鎮靜流程與收費基準：<a href="https://yttsd.com/%E8%88%92%E7%9C%A0%E6%B2%BB%E7%99%82-%E6%82%85%E5%BA%ADtci%E8%88%92%E7%9C%A0%E6%A4%8D%E7%89%99/" target="_blank" rel="noopener noreferrer">2026 台北 TCI 舒眠治療費用與流程完整說明</a></li>
+          <li>若已在別家診所被建議拔牙或植牙，想提前準備好影像資料再尋求二次評估：<a href="https://yttsd.com/%E7%89%99%E9%86%AB%E8%AA%AA%E8%A6%81%E6%8B%94%E7%89%99%E6%A4%8D%E7%89%99%E5%8F%AF%E4%BB%A5%E6%89%BE%E7%AC%AC%E4%BA%8C%E6%84%8F%E8%A6%8B%E5%97%8E/" target="_blank" rel="noopener noreferrer">牙醫說要拔牙或植牙可以找第二意見嗎？看診前要準備什麼</a>（註：本篇新文即將上稿，請確認實際發布網址後更新）</li>
+        </ul>
+        <div class="vc_empty_space"></div>
+      </div>
+    </section>
+
+    <!-- Row 28-29: 本頁醫療審閱 + 4 欄醫師卡 (王、黃、李、葉) -->
+    <section class="vc_row">
+      <div class="vc_inner wpb_text_column">
+        <h2><b>本頁醫療審閱</b></h2>
+        <div class="vc_empty_space" style="height: 18px;"></div>
+        <div class="bsf-grid">
+          <div class="bsf-card">
+            <div class="bsf-img">
+              <img src="https://yttsd.com/wp-content/uploads/2021/04/%E7%8E%8B%E5%B7%8D%E7%A9%86%E9%86%AB%E5%B8%AB-202210-%E6%82%85%E5%BA%AD%E7%89%99%E9%86%AB-%E5%8F%B0%E5%8C%97%E7%89%99%E9%86%AB%E6%8E%A8%E8%96%A6_%E6%AD%A3%E6%96%B9%E5%BD%A2.jpg" alt="王巍穆醫師">
+            </div>
+            <h3 class="bsf-title">王巍穆醫師｜醫療審閱（贋復補綴與全口重建計畫）</h3>
+            <div class="bsf-content">
+              <p><strong>悅庭牙醫診所 植牙重建暨國際醫療部主任</strong></p>
+              <ul>
+                <li><strong>主要經歷</strong>：德國法蘭克福大學牙醫學院口腔植體學碩士、國立陽明交通大學口腔贋復碩士、基督教臺安醫院贋復牙科主任、台北榮民總醫院牙科部兼任主治醫師、中華民國贋復學會專科醫師、中華民國顱顎障礙學會專科醫師、亞太植牙醫學會專科醫師</li>
+                <li><strong>本頁審閱範圍</strong>：審閱全口重建有牙與無牙重建分流準則、咬合垂直高度重建與過渡期 PMMA 臨時假牙試戴驗證原則，以及五大重建方案費用構成說明</li>
+              </ul>
+            </div>
+            <div class="bsf-more">
+              <a href="https://yttsd.com/team/%E7%8E%8B%E5%B7%8D%E7%A9%86%E9%86%AB%E5%B8%AB-%E5%8F%B0%E5%8C%97%E7%89%99%E9%86%AB%E6%8E%A8%E8%96%A6-%E6%82%85%E5%BA%AD%E7%89%99%E9%86%AB%E8%A8%BA%E6%89%80/" target="_blank" rel="noopener noreferrer">點擊前往醫師頁面 »</a>
+            </div>
+          </div>
+
+          <div class="bsf-card">
+            <div class="bsf-img">
+              <img src="https://yttsd.com/wp-content/uploads/2021/03/%E9%BB%83%E5%82%B3%E8%B2%B4%E9%86%AB%E5%B8%AB-202107-%E6%82%85%E5%BA%AD%E7%89%99%E9%86%AB-%E5%8F%B0%E5%8C%97%E7%89%99%E9%86%AB%E6%8E%A8%E8%96%A6R-%E6%AD%A3%E6%96%B9%E5%BD%A2.png" alt="黃傳貴副院長">
+            </div>
+            <h3 class="bsf-title">黃傳貴副院長｜跨科專業審閱（口腔顎面外科與數位導航手術）</h3>
+            <div class="bsf-content">
+              <p><strong>悅庭牙醫診所 副院長／口腔顎面外科專科醫師</strong></p>
+              <ul>
+                <li><strong>主要經歷</strong>：台北榮總口腔顎面外科特約主治醫師、中華民國口腔顎面外科專科醫師、德國法蘭克福哥德大學口腔植體學碩士、國立陽明交通大學牙醫學系兼任授課教師（口腔顎面外科電腦輔助導航植牙）、中華民國植牙全國聯合醫學會專科醫師</li>
+                <li><strong>本頁審閱範圍</strong>：審閱電腦輔助導航植牙準確度與術中安全回退機制、慢性病高齡手術風險評估與骨量條件分級內容</li>
+              </ul>
+            </div>
+            <div class="bsf-more">
+              <a href="https://yttsd.com/team/%E9%BB%83%E5%82%B3%E8%B2%B4%E9%86%AB%E5%B8%AB-%E5%89%AF%E9%99%A2%E9%95%B7-%E5%8F%B0%E5%8C%97%E7%89%99%E9%86%AB%E6%8E%A8%E8%96%A6-%E6%82%85%E5%BA%AD%E7%89%99%E9%86%AB%E8%A8%BA%E6%89%80/" target="_blank" rel="noopener noreferrer">點擊前往醫師頁面 »</a>
+            </div>
+          </div>
+
+          <div class="bsf-card">
+            <div class="bsf-img">
+              <img src="https://yttsd.com/wp-content/uploads/2021/04/%E6%9D%8E%E6%89%BF%E7%BF%B0%E9%86%AB%E5%B8%AB-202106-%E6%82%85%E5%BA%AD%E7%89%99%E9%86%AB-%E5%8F%B0%E5%8C%97%E7%89%99%E9%86%AB%E6%8E%A8%E8%96%A6S.jpg" alt="李承翰醫師">
+            </div>
+            <h3 class="bsf-title">李承翰醫師｜跨科專業審閱（微創咬合重建與數位修復）</h3>
+            <div class="bsf-content">
+              <p><strong>悅庭牙醫診所 整合醫療中心主任／衛福部定贋復補綴專科醫師</strong></p>
+              <ul>
+                <li><strong>主要經歷</strong>：現任臺北榮總贋復牙科兼任主治醫師、衛生福利部贋復補綴牙科專科醫師、中華民國植牙全國聯合醫學會專科醫師、國防醫學院牙醫學系臨床指導教師、<a href="https://yttsd.com/%E6%AD%B7%E5%B9%B4%E7%8D%B2%E7%8D%8E/#2019-%E5%9C%8B%E5%AE%B6%E6%96%B0%E5%89%B5%E7%8D%8E" target="_blank" rel="noopener noreferrer">2019</a>、<a href="https://yttsd.com/%E6%AD%B7%E5%B9%B4%E7%8D%B2%E7%8D%8E/#2020-%E5%9C%8B%E5%AE%B6%E6%96%B0%E5%89%B5%E7%8D%8E" target="_blank" rel="noopener noreferrer">2020</a> 與 <a href="https://yttsd.com/%E6%AD%B7%E5%B9%B4%E7%8D%B2%E7%8D%8E/#2022-%E5%9C%8B%E5%AE%B6%E6%96%B0%E5%89%B5%E7%8D%8E-%E9%81%94%E6%96%87%E8%A5%BF" target="_blank" rel="noopener noreferrer">2022 年國家新創獎</a>獲獎人</li>
+                <li><strong>本頁審閱範圍</strong>：審閱重度牙齒磨耗診斷、<a href="https://yttsd.com/%E5%92%AC%E5%90%88%E9%87%8D%E5%BB%BA-%E9%81%94%E6%96%87%E8%A5%BF%E5%B0%8E%E5%BC%95%E5%BC%8F%E5%BE%AE%E5%89%B5%E5%92%AC%E5%90%88%E9%87%8D%E5%BB%BA/" target="_blank" rel="noopener noreferrer">達文西導引式微創咬合重建</a>（<a href="https://yttsd.com/%E6%AD%B7%E5%B9%B4%E7%8D%B2%E7%8D%8E/#2021-%E9%81%94%E6%96%87%E8%A5%BF%E5%BE%AE%E5%89%B5%E5%B0%88%E5%88%A9" target="_blank" rel="noopener noreferrer">發明第 I747764 號</a>）、<a href="https://yttsd.com/%E6%AD%B7%E5%B9%B4%E7%8D%B2%E7%8D%8E/#2020-%E7%A2%A7%E6%AD%90%E9%81%A9%E5%8F%B0%E7%81%A3%E5%B0%88%E5%88%A9" target="_blank" rel="noopener noreferrer">Bio-All-X 導板</a>應用與 SICAT JMT 數位下顎動態追蹤內容</li>
+              </ul>
+            </div>
+            <div class="bsf-more">
+              <a href="https://yttsd.com/team/%E6%9D%8E%E6%89%BF%E7%BF%B0%E9%86%AB%E5%B8%AB-%E5%8F%B0%E5%8C%97%E7%89%99%E9%86%AB%E6%8E%A8%E8%96%A6-%E6%82%85%E5%BA%AD%E7%89%99%E9%86%AB%E8%A8%BA%E6%89%80/" target="_blank" rel="noopener noreferrer">點擊前往醫師頁面 »</a>
+            </div>
+          </div>
+
+          <div class="bsf-card">
+            <div class="bsf-img">
+              <img src="https://yttsd.com/wp-content/uploads/2024/02/052025_%E6%82%85%E5%BA%AD%E5%AE%98%E6%96%B9%E5%BD%A2%E8%B1%A1%E7%85%A7_%E8%91%89%E5%BA%AD%E7%AD%A0%E9%86%AB%E5%B8%AB%EF%BC%BF%E6%96%B9%E5%BD%A2-e1759396494200.png" alt="葉庭筠醫師">
+            </div>
+            <h3 class="bsf-title">葉庭筠醫師｜跨科專業審閱（口腔顎面外科、補骨與困難手術）</h3>
+            <div class="bsf-content">
+              <p><strong>悅庭牙醫診所 植牙重建部主治醫師／口腔顎面外科專科醫師</strong></p>
+              <ul>
+                <li><strong>主要經歷</strong>：中華民國口腔顎面外科學會部定專科醫師、現任臺安醫院口腔外科專任主治醫師、前輔仁大學附設醫院口腔顎面外科主治醫師、前奇美醫學中心口腔外科總醫師與備任主治醫師</li>
+                <li><strong>本頁審閱範圍</strong>：審閱困難拔牙、顎骨骨量缺損補骨重建時機、口腔囊腫及感染控制與上顎全口植牙外科階段注意事項</li>
+              </ul>
+            </div>
+            <div class="bsf-more">
+              <a href="https://yttsd.com/team/%E8%91%89%E5%BA%AD%E7%AD%A0%E9%86%AB%E5%B8%AB-%E5%8F%B0%E5%8C%97%E7%89%99%E9%86%AB%E6%8E%A8%E8%96%A6-%E6%82%85%E5%BA%AD%E7%89%99%E9%86%AB%E8%A8%BA%E6%89%80/" target="_blank" rel="noopener noreferrer">點擊前往醫師頁面 »</a>
+            </div>
+          </div>
+        </div>
+        <div class="vc_empty_space"></div>
+      </div>
+    </section>
+
+    <!-- Row 30: 醫療聲明 -->
+    <section class="vc_row">
+      <div class="vc_inner">
+        <div class="vc_message">
+          <span class="vc_message-icon" aria-hidden="true">i</span>
+          <h2><b>醫療聲明</b></h2>
+          <p><strong>本文內容僅供衛教參考，實際治療計畫仍需由專業醫師經臨床評估後建議。</strong> 牙齒保留條件、手術侵入性與實際治療總費用因個人口腔骨量、牙周健康與慢性病用藥情形而異，本院所有收費均依<a href="https://www-ws.gov.taipei/Download.ashx?u=LzAwMS9VcGxvYWQvNjg0L3JlbGZpbGUvNDczNDgvODE0MDkyNy8xMjg4NjI1NC00NzI5LTQzMjAtYTJkNy1iZTU1ZThlYjg1MDIucGRm&amp;n=6Ie65YyX5biC6Yar55mC5qmf5qeL54mZ56eR5pS26LK75qiZ5rqW6KGoKOWlieaguOeJiC0xMDkwMTE3KS5wZGY%3d&amp;icon=..pdf" target="_blank" rel="noopener noreferrer">《臺北市醫療機構牙科收費標準表》</a>規範執行，並於現場完成 3D 電腦斷層檢查與醫師診斷後提供完整書面報價，文中提及之臨床設備與案例進度不可推論為每位患者均能達到相同結果。</p>
+        </div>
+        <div class="vc_empty_space"></div>
+      </div>
+    </section>
+
+    <!-- Row 31: 參考資料 -->
+    <section class="vc_row">
+      <div class="vc_inner wpb_text_column">
+        <h2><b>參考資料</b></h2>
+        <ol>
+          <li>Loomans B, Opdam N, Attin T, Bartlett D, Edelhoff D, Frankenberger R, et al. <em>Severe Tooth Wear: European Consensus Statement on Management Guidelines</em>. J Adhes Dent. 2017. <a href="https://pubmed.ncbi.nlm.nih.gov/28439579/" target="_blank" rel="noopener noreferrer">https://pubmed.ncbi.nlm.nih.gov/28439579/</a></li>
+          <li>Tafuri G, et al. <em>Jaw Tracking System in Digital Dentistry: A Systematic Review</em>. Int J Prosthodont. 2026. <a href="https://pubmed.ncbi.nlm.nih.gov/41650384/" target="_blank" rel="noopener noreferrer">https://pubmed.ncbi.nlm.nih.gov/41650384/</a></li>
+          <li>Jain M, et al. <em>Accuracy of static and dynamic occlusion simulation of virtual articulation compared with a conventional articulator: A systematic review</em>. J Prosthet Dent. 2026. <a href="https://pubmed.ncbi.nlm.nih.gov/41692614/" target="_blank" rel="noopener noreferrer">https://pubmed.ncbi.nlm.nih.gov/41692614/</a></li>
+          <li>Castro F, et al. <em>Comparison of the accuracy/precision among guided (static), manual, and dynamic navigation in dental implant surgery: a systematic review and meta-analysis</em>. Oral Maxillofac Surg. 2025. <a href="https://pubmed.ncbi.nlm.nih.gov/41068430/" target="_blank" rel="noopener noreferrer">https://pubmed.ncbi.nlm.nih.gov/41068430/</a></li>
+          <li>Jiang X, et al. <em>Clinical Outcomes of Immediate Implant Loading with Fixed Prostheses in Edentulous Maxillae: A Systematic Review</em>. Int J Oral Maxillofac Implants. 2021. <a href="https://pubmed.ncbi.nlm.nih.gov/34115065/" target="_blank" rel="noopener noreferrer">https://pubmed.ncbi.nlm.nih.gov/34115065/</a></li>
+          <li>Ioannidis A, et al. <em>Rehabilitation Strategies and Occlusal Vertical Dimension Considerations in the Management of Worn Dentitions: Consensus Statement From SSRD, SEPES, and PROSEC Conference on Minimally Invasive Restorations</em>. J Esthet Restor Dent. 2025. <a href="https://pubmed.ncbi.nlm.nih.gov/39931975/" target="_blank" rel="noopener noreferrer">https://pubmed.ncbi.nlm.nih.gov/39931975/</a></li>
+          <li>臺北市政府衛生局《臺北市醫療機構牙科收費標準表》（奉核版 PDF）. <a href="https://www-ws.gov.taipei/Download.ashx?u=LzAwMS9VcGxvYWQvNjg0L3JlbGZpbGUvNDczNDgvODE0MDkyNy8xMjg4NjI1NC00NzI5LTQzMjAtYTJkNy1iZTU1ZThlYjg1MDIucGRm&amp;n=6Ie65YyX5biC6Yar55mC5qmf5qeL54mZ56eR5pS26LK75qiZ5rqW6KGoKOWlieaguOeJiC0xMDkwMTE3KS5wZGY%3d&amp;icon=..pdf" target="_blank" rel="noopener noreferrer">https://www-ws.gov.taipei/Download.ashx?u=LzAwMS9VcGxvYWQvNjg0L3JlbGZpbGUvNDczNDgvODE0MDkyNy8xMjg4NjI1NC00NzI5LTQzMjAtYTJkNy1iZTU1ZThlYjg1MDIucGRm&amp;n=6Ie65YyX5biC6Yar55mC5qmf5qeL54mZ56eR5pS26LK75qiZ5rqW6KGoKOWlieaguOeJiC0xMDkwMTE3KS5wZGY%3d&amp;icon=..pdf</a></li>
+        </ol>
+        <div class="vc_empty_space"></div>
+      </div>
+    </section>
+
+    <footer class="preview-footer">
+      <div>悅庭牙醫診所｜全口重建專區（/全口重建/）WPBakery 實排內部預覽版｜本預覽頁設有 noindex, nofollow，僅供團隊內部確認使用</div>
+    </footer>
+
+  </div>
+
+  <script>
+    function setViewport(mode) {
+      var canvas = document.getElementById('previewCanvas');
+      var btnDesktop = document.getElementById('btnDesktop');
+      var btnMobile = document.getElementById('btnMobile');
+      if (mode === 'mobile') {
+        canvas.classList.add('is-mobile');
+        btnMobile.classList.add('active');
+        btnDesktop.classList.remove('active');
+      } else {
+        canvas.classList.remove('is-mobile');
+        btnDesktop.classList.add('active');
+        btnMobile.classList.remove('active');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
